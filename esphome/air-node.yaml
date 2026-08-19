@@ -1,0 +1,42 @@
+substitutions:
+  i2c_sda: GPIO22   # XIAO ESP32-C6 D4
+  i2c_scl: GPIO23   # XIAO ESP32-C6 D5
+  eink_clk: GPIO19  # XIAO D8 SCK
+  eink_mosi: GPIO18 # XIAO D10 MOSI
+  # CS/DC/RST/BUSY match the Feature custom PCB. Remap for a generic HAT.
+  eink_cs: GPIO1
+  eink_dc: GPIO21
+  eink_rst: GPIO0
+  eink_busy: GPIO17
+
+esphome:
+  name: air-node
+  friendly_name: Air node
+  min_version: "2026.3.0"
+
+esp32:
+  board: esp32-c6-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+    # Learning node. Change this before any real network.
+    password: "changeme"
+
+wifi:
+  # Add wifi.networks for STA. AP-only is enough to learn.
+  ap:
+    ssid: AirNode-AP
+    password: airnode1234
+
+captive_portal:
+
+packages:
+  # No SEN66? Point sen66 at packages/sen66-mock.yaml instead.
+  sen66: !include packages/sen66.yaml
+  eink: !include packages/eink.yaml

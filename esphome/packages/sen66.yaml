@@ -1,0 +1,46 @@
+i2c:
+  sda: ${i2c_sda}
+  scl: ${i2c_scl}
+  scan: true
+
+sensor:
+  - platform: sen6x
+    type: SEN66
+    # VOC/NOx need ~1 min warm-up. I2C SEL on the SEN66 must be GND.
+    update_interval: 30s
+    temperature:
+      id: sen66_temp
+      name: Temperature
+      accuracy_decimals: 1
+    humidity:
+      id: sen66_humidity
+      name: Humidity
+      accuracy_decimals: 0
+    voc:
+      id: sen66_voc
+      name: VOC Index
+      accuracy_decimals: 0
+    nox:
+      id: sen66_nox
+      name: NOx Index
+      accuracy_decimals: 0
+    co2:
+      id: sen66_co2
+      name: CO2
+      accuracy_decimals: 0
+    pm_1_0:
+      id: sen66_pm10
+      name: PM1
+      accuracy_decimals: 1
+    pm_2_5:
+      id: sen66_pm25
+      name: PM2.5
+      accuracy_decimals: 1
+    pm_4_0:
+      id: sen66_pm40
+      name: PM4
+      accuracy_decimals: 1
+    pm_10_0:
+      id: sen66_pm100
+      name: PM10
+      accuracy_decimals: 1

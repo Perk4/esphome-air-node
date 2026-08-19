@@ -1,0 +1,20 @@
+# entity_ids assume esphome.name air-node and the sensor names in sen66.yaml. Rename if you change those.
+type: vertical-stack
+cards:
+  - type: entities
+    entities:
+      - sensor.air_node_temperature
+      - sensor.air_node_humidity
+      - sensor.air_node_voc_index
+      - sensor.air_node_nox_index
+      - sensor.air_node_co2
+      - sensor.air_node_pm1
+      - sensor.air_node_pm2_5
+      - sensor.air_node_pm4
+      - sensor.air_node_pm10
+  - type: glance
+    entities:
+      - sensor.air_node_pm2_5
+      - sensor.air_node_co2
+      - sensor.air_node_voc_index
+      - sensor.air_node_temperature
