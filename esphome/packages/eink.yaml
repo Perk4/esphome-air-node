@@ -1,0 +1,58 @@
+spi:
+  clk_pin: ${eink_clk}
+  mosi_pin: ${eink_mosi}
+
+font:
+  - file: "gfonts://Roboto"
+    id: font_small
+    size: 14
+    # Empty glyphsets: embed only the printed characters.
+    glyphsets: []
+    glyphs: " 0123456789.:/%°-CMNOPVdehimptuxy"
+
+display:
+  - platform: waveshare_epaper
+    model: 2.13inv3
+    cs_pin: ${eink_cs}
+    dc_pin: ${eink_dc}
+    busy_pin: ${eink_busy}
+    reset_pin: ${eink_rst}
+    rotation: 90
+    update_interval: 60s
+    lambda: |-
+      int y = 4;
+      if (isnan(id(sen66_pm25).state)) {
+        it.print(8, y, id(font_small), "PM2.5: --");
+      } else {
+        it.printf(8, y, id(font_small), "PM2.5: %.1f", id(sen66_pm25).state);
+      }
+      y += 18;
+      if (isnan(id(sen66_co2).state)) {
+        it.print(8, y, id(font_small), "CO2: --");
+      } else {
+        it.printf(8, y, id(font_small), "CO2: %.0f", id(sen66_co2).state);
+      }
+      y += 18;
+      if (isnan(id(sen66_voc).state)) {
+        it.print(8, y, id(font_small), "VOC: --");
+      } else {
+        it.printf(8, y, id(font_small), "VOC: %.0f", id(sen66_voc).state);
+      }
+      y += 18;
+      if (isnan(id(sen66_nox).state)) {
+        it.print(8, y, id(font_small), "NOx: --");
+      } else {
+        it.printf(8, y, id(font_small), "NOx: %.0f", id(sen66_nox).state);
+      }
+      y += 18;
+      if (isnan(id(sen66_temp).state)) {
+        it.print(8, y, id(font_small), "temp: --");
+      } else {
+        it.printf(8, y, id(font_small), "temp: %.1f°C", id(sen66_temp).state);
+      }
+      y += 18;
+      if (isnan(id(sen66_humidity).state)) {
+        it.print(8, y, id(font_small), "humidity: --");
+      } else {
+        it.printf(8, y, id(font_small), "humidity: %.0f%%", id(sen66_humidity).state);
+      }

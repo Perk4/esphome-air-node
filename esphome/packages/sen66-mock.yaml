@@ -1,0 +1,62 @@
+sensor:
+  - platform: template
+    id: sen66_temp
+    name: Temperature
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    lambda: return 21.5;
+    update_interval: 30s
+  - platform: template
+    id: sen66_humidity
+    name: Humidity
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    lambda: return 42;
+    update_interval: 30s
+  - platform: template
+    id: sen66_voc
+    name: VOC Index
+    accuracy_decimals: 0
+    lambda: return 100;
+    update_interval: 30s
+  - platform: template
+    id: sen66_nox
+    name: NOx Index
+    accuracy_decimals: 0
+    lambda: return 1;
+    update_interval: 30s
+  - platform: template
+    id: sen66_co2
+    name: CO2
+    unit_of_measurement: "ppm"
+    accuracy_decimals: 0
+    lambda: return 800;
+    update_interval: 30s
+  - platform: template
+    id: sen66_pm10
+    name: PM1
+    unit_of_measurement: "µg/m³"
+    accuracy_decimals: 1
+    lambda: return 3;
+    update_interval: 30s
+  - platform: template
+    id: sen66_pm25
+    name: PM2.5
+    unit_of_measurement: "µg/m³"
+    accuracy_decimals: 1
+    lambda: return 5;
+    update_interval: 30s
+  - platform: template
+    id: sen66_pm40
+    name: PM4
+    unit_of_measurement: "µg/m³"
+    accuracy_decimals: 1
+    lambda: return 6;
+    update_interval: 30s
+  - platform: template
+    id: sen66_pm100
+    name: PM10
+    unit_of_measurement: "µg/m³"
+    accuracy_decimals: 1
+    lambda: return 8;
+    update_interval: 30s
